@@ -28,11 +28,9 @@ from tests.tests import test_Approx_Operations
 def process_file(file, mantissa, exp, range_my_dict, abs_my_dict):
     try:
         print("\n\n\n\n"+file+"\n\n\n\n\n")
-        f = open(file, "r")
         file_name = (ntpath.basename(file).split(".")[0]).lower()  # (file.split(".")[0]).lower()
-        text = f.read()
-        text = text[:-1]
-        f.close()
+        with open(file) as benchmark:
+            text = benchmark.read().rstrip("\n")
         myYacc = FPRyacc(text, False)
         start_time = time.time()
         T = TreeModel(myYacc, mantissa, exp, [40, 10], 50, 250000)#, error_model="typical", dependent_mode="p-box")
@@ -72,7 +70,6 @@ def process_file(file, mantissa, exp, range_my_dict, abs_my_dict):
         logging.error(traceback.format_exc())
 
     finally:
-        del values_golden, abs_err_golden, rel_err_golden
         gc.collect()
         matplotlib.pyplot.close("all")
 

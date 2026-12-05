@@ -1,7 +1,6 @@
 from decimal import Decimal
 
 import numpy as np
-import statsmodels.stats
 import scipy.stats
 
 from project_utils import dec2Str

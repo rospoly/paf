@@ -1,7 +1,6 @@
 import os
 # disable openblas threading
 # This must be done before importing numpy
-import psutil
 par=1
 os.environ["OPENBLAS_NUM_THREADS"] = str(par)
 os.environ["PATH"] = "/usr/bin" + os.pathsep + os.environ["PATH"]
@@ -64,7 +63,6 @@ output_path=home_directory_project+"results/"
 fptaylor_exe="./fptaylor"
 pran_exe=""
 num_processes_dependent_operation=int(multiprocessing.cpu_count())
-#memory_limit_optimization=((psutil.virtual_memory().total//1024)//1024)
 
 mpfr_proxy_precision=2000
 use_powers_of_two_spacing=False

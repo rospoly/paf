@@ -309,7 +309,7 @@ class TreeModel:
 
         if golden and loadIfExists and os.path.exists(storage_path + name):
             print("Golden distribution is going to be loaded from disk!")
-            return True, [], [], []
+            return True, [], [], [], []
 
         print("Generating Samples...")
 

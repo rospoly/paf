@@ -361,7 +361,8 @@ class SymbolicAffineInstance:
             return res
 
         center_inv=self.center.inverse()
-        err_multiplier=SymExpression("-1.0").division(center_inv.multiplication(center_inv))
+        # The slope of 1/x is -1/x^2.
+        err_multiplier=SymExpression("-1.0").multiplication(center_inv.multiplication(center_inv))
         for key in self.coefficients:
             new_coefficients[key] = self.coefficients[key].multiplication(err_multiplier)
         res=SymbolicAffineInstance(center_inv, new_coefficients, new_variables)

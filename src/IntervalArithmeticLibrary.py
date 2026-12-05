@@ -115,9 +115,10 @@ class Interval:
         reset_default_precision()
         res_inc_left=False
         res_inc_right=False
-        if self.include_lower and interval.include_lower:
+        # Subtraction pairs opposite endpoints.
+        if self.include_lower and interval.include_upper:
             res_inc_left = True
-        if self.include_upper and interval.include_upper:
+        if self.include_upper and interval.include_lower:
             res_inc_right = True
         with gmpy2.local_context(gmpy2.context(), round=gmpy2.RoundDown, precision=mpfr_proxy_precision) as ctx:
             res_left = gmpy2.sub(mpfr(self.lower), mpfr(interval.upper))

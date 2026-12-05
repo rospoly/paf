@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 import gmpy2
 from gmpy2 import mpfr
 from project_utils import reset_default_precision, round_number_up_to_digits, round_number_down_to_digits
@@ -190,6 +192,10 @@ class Interval:
         return Interval(res_left, res_right, res_inc_left, res_inc_right, self.digits)
 
     def division(self, interval):
+        # Reject intervals that touch or cross zero.
+        if Decimal(interval.lower) <= 0 <= Decimal(interval.upper):
+            raise ZeroDivisionError("Denominator interval touches or crosses zero")
+
         reset_default_precision()
         tmp_res_left = []
         tmp_res_right = []
